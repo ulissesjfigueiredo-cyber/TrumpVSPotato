@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trump VS Potato - The Ultimate Poll</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .poll-section {
+            margin: 30px 0;
+        }
+        
+        .poll-title {
+            text-align: center;
+            font-size: 1.8em;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px;
+            border: 3px solid #e0e0e0;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .option:hover {
+            border-color: #667eea;
+            background-color: #f5f5f5;
+            transform: translateY(-5px);
+        }
+        
+        .option.trump {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            border: 3px solid #ff6b6b;
+        }
+        
+        .option.trump:hover {
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+        }
+        
+        .option.potato {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+            border: 3px solid #f59e0b;
+        }
+        
+        .option.potato:hover {
+            box-shadow: 0 10px 30px rgba(245, 158, 11, 0.3);
+        }
+        
+        .option-icon {
+            font-size: 4em;
+            margin-bottom: 15px;
+        }
+        
+        .option-name {
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .option-count {
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        
+        .stats {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 10px;
+        }
+        
+        .stats h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .stat-item:last-child {
+            border-bottom: none;
+        }
+        
+        .stat-label {
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .stat-value {
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .footer {
+            background-color: #f5f5f5;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .options {
+                grid-template-columns: 1fr;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🗳️ Trump VS Potato</h1>
+            <p>The Ultimate Poll for the Future of Mankind</p>
+        </div>
+        
+        <div class="content">
+            <div class="poll-section">
+                <div class="poll-title">Who Will Shape Our Future?</div>
+                
+                <div class="options">
+                    <div class="option trump" onclick="vote('trump')">
+                        <div class="option-icon">🍔</div>
+                        <div class="option-name">Trump</div>
+                        <div class="option-count" id="trump-count">0 votes</div>
+                    </div>
+                    
+                    <div class="option potato" onclick="vote('potato')">
+                        <div class="option-icon">🥔</div>
+                        <div class="option-name">Potato</div>
+                        <div class="option-count" id="potato-count">0 votes</div>
+                    </div>
+                </div>
+                
+                <div class="stats">
+                    <h3>📊 Statistics</h3>
+                    <div class="stat-item">
+                        <span class="stat-label">Total Votes:</span>
+                        <span class="stat-value" id="total-votes">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Trump Percentage:</span>
+                        <span class="stat-value" id="trump-percent">0%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Potato Percentage:</span>
+                        <span class="stat-value" id="potato-percent">0%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>🚀 Made with ❤️ | This is a fun poll. Enjoy! 🎉</p>
+        </div>
+    </div>
+    
+    <script>
+        // Initialize votes from localStorage
+        let votes = {
+            trump: localStorage.getItem('trump-votes') ? parseInt(localStorage.getItem('trump-votes')) : 0,
+            potato: localStorage.getItem('potato-votes') ? parseInt(localStorage.getItem('potato-votes')) : 0
+        };
+        
+        function vote(option) {
+            votes[option]++;
+            localStorage.setItem(`${option}-votes`, votes[option]);
+            updateDisplay();
+            
+            // Visual feedback
+            showConfetti();
+        }
+        
+        function updateDisplay() {
+            const totalVotes = votes.trump + votes.potato;
+            const trumpPercent = totalVotes > 0 ? Math.round((votes.trump / totalVotes) * 100) : 0;
+            const potatoPercent = totalVotes > 0 ? Math.round((votes.potato / totalVotes) * 100) : 0;
+            
+            document.getElementById('trump-count').textContent = votes.trump + (votes.trump === 1 ? ' vote' : ' votes');
+            document.getElementById('potato-count').textContent = votes.potato + (votes.potato === 1 ? ' vote' : ' votes');
+            document.getElementById('total-votes').textContent = totalVotes;
+            document.getElementById('trump-percent').textContent = trumpPercent + '%';
+            document.getElementById('potato-percent').textContent = potatoPercent + '%';
+        }
+        
+        function showConfetti() {
+            // Simple confetti effect
+            const confetti = document.createElement('div');
+            confetti.style.position = 'fixed';
+            confetti.style.width = '10px';
+            confetti.style.height = '10px';
+            confetti.style.backgroundColor = Math.random() > 0.5 ? '#667eea' : '#764ba2';
+            confetti.style.borderRadius = '50%';
+            confetti.style.left = Math.random() * window.innerWidth + 'px';
+            confetti.style.top = '-10px';
+            confetti.style.pointerEvents = 'none';
+            confetti.style.zIndex = '9999';
+            document.body.appendChild(confetti);
+            
+            let top = 0;
+            const interval = setInterval(() => {
+                top += 5;
+                confetti.style.top = top + 'px';
+                confetti.style.opacity = 1 - (top / window.innerHeight);
+                
+                if (top > window.innerHeight) {
+                    clearInterval(interval);
+                    document.body.removeChild(confetti);
+                }
+            }, 10);
+        }
+        
+        // Initial display update
+        updateDisplay();
+    </script>
+</body>
+</html>
